@@ -4,13 +4,16 @@ export function ArtifactFrame({
   src,
   title,
   caption,
-  height = 640,
+  height,
 }: {
   src: string;
   title: string;
   caption?: string;
-  height?: number;
+  /** A string: MDX forwards string attributes but drops expression props. */
+  height?: string;
 }) {
+  const h = Number(height);
+  const px = Number.isFinite(h) && h > 0 ? h : 640;
   return (
     <figure className="my-8">
       <div className="overflow-hidden rounded-lg border border-border bg-card">
@@ -32,7 +35,7 @@ export function ArtifactFrame({
           title={title}
           loading="lazy"
           sandbox="allow-scripts allow-same-origin"
-          style={{ height }}
+          style={{ height: px }}
           className="w-full bg-white"
         />
       </div>

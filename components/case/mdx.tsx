@@ -12,6 +12,7 @@ import {
 } from "@/components/case/blocks";
 import { RiceTable, MoscowBoard } from "@/components/case/data-blocks";
 import { ArtifactFrame } from "@/components/case/artifact-frame";
+import { Figure } from "@/components/case/figure";
 
 export const mdxComponents: MDXComponents = {
   h2: ({ children, ...rest }) => (
@@ -77,4 +78,5 @@ export const mdxComponents: MDXComponents = {
   RiceTable,
   MoscowBoard,
   ArtifactFrame,
+  Figure,
 };

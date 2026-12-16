@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { site } from "@/lib/site";
+import { certificate, site } from "@/lib/site";
 import "./globals.css";
 
 const sans = Inter({ variable: "--font-sans-var", subsets: ["latin"] });
@@ -42,11 +43,48 @@ try {
 }
 `;
 
+/**
+ * Person structured data. Search engines use sameAs to tie this site to the
+ * LinkedIn and GitHub profiles, which is what makes a name query resolve here.
+ */
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: site.role,
+  description: site.summary,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jangareddygudem",
+    addressRegion: "Andhra Pradesh",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Vishnu Institute of Technology",
+  },
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: certificate.name,
+    credentialCategory: "certificate",
+    recognizedBy: { "@type": "Organization", name: certificate.issuer },
+    url: certificate.url,
+  },
+  worksFor: { "@type": "Organization", name: "Cognizant Technology Solutions" },
+  sameAs: [site.linkedin, site.github],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+        />
       </head>
       <body className="flex min-h-full flex-col">
         <SiteNav />
@@ -54,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ViewTransition>{children}</ViewTransition>
         </main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );

@@ -29,6 +29,14 @@ Discovery produced seven design principles and a long list of things women neede
 
 That is the actual hard part of product management. Not finding good ideas — finding which good ideas to refuse, and being able to explain why.
 
+<Figure
+  src="/case/value-prop-canvas.png"
+  alt="Value proposition canvas mapping ranked customer pains and gains to six product modules"
+  width="1400"
+  height="1615"
+  caption="The value proposition canvas, drawn before prioritisation. Every pain has a reliever and every gain a creator — which is exactly the problem: six modules all look essential here. Two of the modules on this board, community and lab OCR, did not survive the scoring that follows."
+/>
+
 I used two frameworks at two different altitudes, because they answer different questions.
 
 <Callout type="note" title="Why two frameworks">
@@ -89,6 +97,14 @@ The MoSCoW call became 43 user stories across 6 epics, mapped to a 5-sprint, 10-
 | 4 | FastAPI meal generator, weekly plan views, PDF grocery export | 7-day regional diet screen |
 | 5 | OCR parser, EAS Android build, APK landing page | Production APK with lab report analytics |
 
+<Figure
+  src="/case/user-stories.png"
+  alt="Five user story cards with personas, story statements and acceptance criteria"
+  width="970"
+  height="1130"
+  caption="Five of the 43 stories. Each carries the persona it came from, so a story could be traced back to the interview that produced it."
+/>
+
 A sample story, written for Lakshmi:
 
 > **As a rural user with low literacy,** I want to talk to Sakhi in simple spoken Telugu **so that** I can understand PCOS without reading complex medical terms.
@@ -96,6 +112,29 @@ A sample story, written for Lakshmi:
 > **Accepts when:** onboarding opens with visual language buttons; the AI avoids clinical English jargon, explaining "irregular cycle" as "monthly date changing"; the tone is warm and non-judgmental throughout.
 
 That third criterion is the one I care about. "Tone is warm and non-judgmental" is hard to test and easy to leave out of a spec. It is also the entire product. A clinically accurate chatbot that makes a woman feel judged has failed at the only job that mattered.
+
+<Figure
+  src="/case/wireframes-1.png"
+  alt="Three app wireframes: language selection, sign in, and onboarding"
+  width="2452"
+  height="1746"
+  caption="The first three screens. Language selection leads, before authentication, because a woman who cannot read the English sign-in form never reaches the product at all."
+/>
+
+<Figure
+  src="/case/user-flow-voice.png"
+  alt="Four-step flow from voice query through AI triage to an actionable recommendation"
+  width="1800"
+  height="1044"
+  caption="The voice chat flow. Step two is where the spec does its work: the system prompt enforces the elder-sister tone and forbids clinical jargon, which is how a tone requirement becomes testable."
+/>
+
+<ArtifactFrame
+  src="/case/prototype.html"
+  title="Interactive prototype — 9 screens"
+  height="760"
+  caption="The clickable prototype built from these wireframes. Tap through all nine screens, or open it full size in a new tab."
+/>
 
 </Section>
 
