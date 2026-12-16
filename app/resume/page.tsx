@@ -123,7 +123,7 @@ export default function ResumePage() {
         <p className="max-w-3xl text-[1.0625rem] leading-[1.8] text-fg-muted">
           Product-focused technologist who ran end-to-end discovery, PRD and
           go-to-market for an AI health product serving low-literacy women in
-          rural India, backed by 1.5 years delivering enterprise software at
+          rural India, backed by 2+ years delivering enterprise software at
           Cognizant. Combines hands-on depth in Java, Python and SQL with
           prioritization frameworks, acceptance-criteria writing and Agile
           delivery to turn validated user needs into shipped scope.
