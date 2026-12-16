@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
-import { sakhi, site } from "@/lib/site";
+import { certificate, sakhi, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -219,12 +219,23 @@ export default function ResumePage() {
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <div>
               <h3 className="font-serif text-xl text-fg">
-                Product Management with Generative &amp; Agentic AI
+                <a
+                  href={certificate.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-baseline gap-1.5 underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                >
+                  {certificate.name}
+                  <ExternalLink className="size-3.5 shrink-0 self-center" />
+                </a>
               </h3>
               <div className="mt-0.5 text-sm text-accent">
-                Masai X BITSoM CEPD
+                {certificate.issuer}
               </div>
             </div>
+            <span className="font-mono text-xs text-fg-faint">
+              {certificate.period}
+            </span>
           </div>
         </div>
       </Section>

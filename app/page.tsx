@@ -3,18 +3,19 @@ import { ArrowRight, Download } from "lucide-react";
 import { getAllCaseStudies } from "@/lib/content";
 import { FeatureCard } from "@/components/home/feature-card";
 import { FadeIn } from "@/components/ui/fade-in";
-import { sakhi, site } from "@/lib/site";
+import { certificate, sakhi, site } from "@/lib/site";
 
 const credentials = [
   {
     kind: "Experience",
     label: "Cognizant Technology Solutions",
-    detail: "Programmer Analyst · Automation Test Engineer · 2024–present",
+    detail: "Programmer Analyst · Promoted from Trainee in 2025",
   },
   {
     kind: "Certification",
-    label: "Product Management with Generative & Agentic AI",
-    detail: "Masai X BITSoM CEPD",
+    label: certificate.name,
+    detail: `${certificate.issuer} \u00b7 ${certificate.period}`,
+    href: certificate.url,
   },
   {
     kind: "Education",
@@ -48,7 +49,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-8 max-w-3xl font-serif text-[clamp(1.6rem,3vw,2.6rem)] leading-[1.28] text-fg">
-              I spent 18 months in the part of the product lifecycle where
+              I spent years in the part of the product lifecycle where
               requirements meet reality.{" "}
               <em className="text-accent">Now I write the requirements.</em>
             </p>
@@ -110,7 +111,18 @@ export default function HomePage() {
                   {c.kind}
                 </div>
                 <div className="mt-2 text-sm font-medium leading-snug text-fg">
-                  {c.label}
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                    >
+                      {c.label}
+                    </a>
+                  ) : (
+                    c.label
+                  )}
                 </div>
                 <div className="mt-1.5 text-xs leading-relaxed text-fg-faint">
                   {c.detail}

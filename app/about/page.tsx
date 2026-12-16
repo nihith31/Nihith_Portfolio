@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "QA and automation engineer turned product manager — how 18 months of testing other people's specifications shaped the way I write my own.",
+    "QA and automation engineer turned product manager — how years of testing other people's specifications shaped the way I write my own.",
 };
 
 const timeline = [
@@ -99,8 +99,8 @@ export default function AboutPage() {
         <div className="lg:col-span-7 lg:pt-6">
           <div className="space-y-5 text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.8] text-fg-muted">
             <p>
-              For the last 18 months I have been the person who finds out what a
-              requirement actually meant. At Cognizant I write the functional and
+              At Cognizant I have been the person who finds out what a
+              requirement actually meant. I write the functional and
               regression scenarios that decide whether a release ships — which
               means I spend my days at the exact point where a product
               specification meets reality and either holds or does not.
