@@ -146,7 +146,7 @@ The gamification cut is the one I would defend hardest. Every engagement playboo
 
 ## How I would know it worked
 
-Sakhi was specified but not shipped, so these are **target metrics with defined instrumentation**, not results. Defining them before the build is the point — a success criterion invented after launch is a rationalisation.
+Sakhi was built and released as an APK, but the backend is not currently running, so no one has used it end to end. These are **target metrics with defined instrumentation**, not results. Defining them before the build is the point — a success criterion invented after launch is a rationalisation.
 
 <MetricGrid>
 <Metric value="70%" label="Chatbot session completion" note="Conversations reaching a resolved answer rather than abandonment" />
@@ -158,6 +158,27 @@ The analytics schema specified the events that make these measurable, including 
 
 </Section>
 
+<Section eyebrow="Outcome">
+
+## What the build actually carried
+
+The MoSCoW board put two modules in **Must** and two in **Should**. The MVP was the two Musts — chatbot and symptom tracker — and that is the scope this case study argues for.
+
+The released build carries four. Both Musts, and both Shoulds:
+
+| Module | MoSCoW tier | In the release |
+| --- | --- | --- |
+| AI Chatbot (Sakhi Bot) | Must | Yes |
+| Visual Symptom Tracker | Must | Yes |
+| Region-Aware Meal Planner | Should | Yes |
+| Lab Report Analyzer | Should | Yes |
+
+Two things I argued against on this page ended up in the product. **Lab report analysis**, the feature RICE scored lowest at 5.25 and I deferred out of the MVP, was built. So was **Telugu**, which I had cut from MVP voice scope and then named as my own worst call in the reflection below.
+
+I am leaving the original reasoning intact rather than editing it to match the outcome. The scope argument was correct for a ten-week MVP, and the build simply had more room than the plan assumed. A prioritisation decision is a bet made with the information available at the time, and the useful thing to show is the bet, not a tidied-up version of it.
+
+</Section>
+
 <Section eyebrow="Reflection">
 
 ## What I would do differently
@@ -166,6 +187,6 @@ The analytics schema specified the events that make these measurable, including 
 
 **My effort estimates had no engineering input.** I rated Lab OCR at 8 and the budget filter at 1 from intuition. A developer would likely have corrected both. The ratio probably holds; the absolute numbers I would not defend.
 
-**I deferred the Telugu voice module, and my primary persona speaks Telugu.** The scope call was right for a ten-week build, but it means the MVP could not have been tested with Lakshmi. If I ran this again I would cut a different module and keep Telugu, because an MVP you cannot validate with your primary user is not a minimum viable product.
+**I deferred the Telugu voice module, and my primary persona speaks Telugu.** The scope call was defensible for a ten-week build, but it would have left an MVP that could not be tested with Lakshmi. If I ran this again I would cut a different module and keep Telugu, because an MVP you cannot validate with your primary user is not a minimum viable product. Telugu did make the final build — which fixed the problem, but by luck of available time rather than by my scoping it correctly.
 
 </Section>
